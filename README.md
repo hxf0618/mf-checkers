@@ -14,6 +14,18 @@ king 130) plus piece-square terms and a trade bonus for the side ahead.
 Fully deterministic: fixed node budget per move (never a clock), randomness
 only from `MAKEFUN_TRIAL_SEED`. No model calls, no network beyond the env.
 
+## Practice results
+
+Measured locally against the contest's house baseline before submission
+(2026-12-01, two full practice trials):
+
+- Trial Elo: trial-0 **1263**, trial-1 **1204**, mean **~1234**.
+- Head-to-head vs baseline: **3 wins, 1 draw** in 4 games.
+- Clock safety: 225–272 seconds of thinking per game (limit 360 s);
+  longest single move ~0.95 s (limit 10 s).
+- Search: alpha-beta + transposition table + PVS + capture extension,
+  fixed 9000 nodes per move, fully deterministic.
+
 ## Usage
 
 The engine talks to the contest env at `MAKEFUN_ENV_URL`:
